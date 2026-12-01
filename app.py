@@ -8,7 +8,7 @@ import streamlit as st
 
 from modules.calculations import (compare_with_equal_weight, decline_scenario,
                                   dollar_allocations, final_value, portfolio_return)
-from modules.data_loader import DataLoadError, HISTORY_PERIOD, get_price_data
+from modules.data_loader import DataLoadError, HISTORY_PERIOD, get_price_data, get_stock_info
 from modules.portfolio_strategy import STRATEGIES, build_portfolio, compare_profiles
 from modules.stock_analysis import build_metrics_table
 from modules.validation import validate_investment_amount, validate_risk_profile
@@ -22,7 +22,9 @@ DISCLAIMER = ("**Educational use only.** This tool is a university project. It i
 def load_metrics():
     """Download + clean prices and compute metrics once; Streamlit remembers the result."""
     prices, cleaning_log, source = get_price_data()
-    metrics = build_metrics_table(prices)
+    universe, sector_note = get_stock_info(list(prices.columns))
+    metrics = build_metrics_table(prices, universe)
+    cleaning_log = cleaning_log + [sector_note + "."]
     period = f"{prices.index[0].date()} to {prices.index[-1].date()}"
     return metrics, cleaning_log, source, period
 
@@ -87,6 +89,18 @@ def main():
     st.write("**How the profile changed the result:** each profile ranks the same stocks "
              "differently, so it picks a different four:")
     st.table(pd.DataFrame({"Profile": list(picks), "Selected stocks": [", ".join(t) for t in picks.values()]}))
+
+    # Stock analysis for the whole universe
+    st.header("Stock analysis (all stocks)")
+    everything = metrics.sort_values("historical_return", ascending=False)
+    st.dataframe(pd.DataFrame({
+        "Ticker": everything.index,
+        "Company": everything["company"].values,
+        "Sector": everything["sector"].values,
+        "Historical return": [f"{r:+.2%}" for r in everything["historical_return"]],
+        "Volatility (annual)": [f"{v:.2%}" for v in everything["volatility"]],
+    }), hide_index=True)
+    st.caption(f"Historical return = (final - initial adjusted close) / initial adjusted close, over {period}.")
 
     # 2-4. Portfolio, reasons, allocation
     st.header("2. Suggested portfolio")

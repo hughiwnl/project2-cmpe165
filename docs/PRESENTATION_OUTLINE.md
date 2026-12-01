@@ -12,3 +12,18 @@
 10. **Risks, limitations, AI use and Q&A.** Top 3 risks, key limitations, and the AI disclosure in one sentence.
 
 **Be ready to answer:** Why normalize? Why 252? Why the 15–55% weight bounds? What if Yahoo is down? What does the Strategy Pattern buy you here? What does the profile actually change?
+
+## Extra content the assignment asks for
+**Module APIs (put on slide 4 or 6):**
+
+| Module | Main functions (inputs → output) |
+|---|---|
+| `validation` | `validate_investment_amount(text)` → (amount, error) · `validate_risk_profile(name)` → (name, error) |
+| `data_loader` | `get_price_data()` → (prices, log, source) · `get_stock_info()` → (company/sector dict, note) · `clean_prices(raw)` → (prices, log) |
+| `stock_analysis` | `historical_return(series)` → float · `annualized_volatility(series)` → float · `build_metrics_table(prices, universe)` → DataFrame |
+| `portfolio_strategy` | `build_portfolio(metrics, profile)` → DataFrame (4 rows) · `select_stocks(scored)` → tickers · `calculate_weights(scores)` → weights |
+| `calculations` | `dollar_allocations(amount, weights)` · `portfolio_return(weights, returns)` · `compare_with_equal_weight(...)` · `decline_scenario(amount)` |
+
+**Acceptance-test categories (slide 9):** input validation (AC1, AC2), strategy and diversification (AC3, AC4), allocation and rounding (AC5), calculation accuracy (AC6), comparison and scenario (AC7, AC8). Report only results you actually have.
+
+**System model (slide 4):** use the flowchart in `docs/ARCHITECTURE.md` (data flow: input → validate → load → analyze → strategy → calculate → display).

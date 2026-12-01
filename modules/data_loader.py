@@ -3,8 +3,9 @@
 Data source : Yahoo Finance via the `yfinance` library.
 Period      : the most recent ~1 year of daily prices (period="1y").
 Prices      : adjusted closing prices (auto_adjust=True adjusts for splits/dividends).
-Sector info : a fixed table below (GICS-style sectors, written by hand), so we do not
-              depend on slow/unreliable per-stock API lookups.
+Sector info : the `sector` and company name that Yahoo Finance reports for each ticker
+              (yfinance Ticker.info), saved to data/stock_info.csv. If Yahoo gives no value
+              for a ticker, the cached value is used, and then the FALLBACK table below.
 Fallback    : every successful download is saved to data/prices_cache.csv. If Yahoo
               is unreachable later, the cached file is used and the UI says so.
 """
@@ -12,7 +13,8 @@ import os
 
 import pandas as pd
 
-# ticker -> (company name, sector)
+# FALLBACK table: ticker -> (company name, sector), using Yahoo's own sector labels.
+# Only used when Yahoo returns nothing for a ticker (see get_stock_info).
 STOCK_UNIVERSE = {
     "AAPL": ("Apple Inc.", "Technology"),
     "MSFT": ("Microsoft Corporation", "Technology"),
@@ -20,18 +22,20 @@ STOCK_UNIVERSE = {
     "JNJ": ("Johnson & Johnson", "Healthcare"),
     "PFE": ("Pfizer Inc.", "Healthcare"),
     "UNH": ("UnitedHealth Group", "Healthcare"),
-    "JPM": ("JPMorgan Chase & Co.", "Financial"),
-    "BAC": ("Bank of America", "Financial"),
-    "GS": ("Goldman Sachs Group", "Financial"),
-    "WMT": ("Walmart Inc.", "Consumer"),
-    "KO": ("Coca-Cola Company", "Consumer"),
-    "MCD": ("McDonald's Corporation", "Consumer"),
+    "JPM": ("JPMorgan Chase & Co.", "Financial Services"),
+    "BAC": ("Bank of America", "Financial Services"),
+    "GS": ("Goldman Sachs Group", "Financial Services"),
+    "WMT": ("Walmart Inc.", "Consumer Defensive"),
+    "KO": ("Coca-Cola Company", "Consumer Defensive"),
+    "MCD": ("McDonald's Corporation", "Consumer Cyclical"),
     "XOM": ("Exxon Mobil Corporation", "Energy"),
     "CVX": ("Chevron Corporation", "Energy"),
 }
 
 HISTORY_PERIOD = "1y"
 MAX_MISSING_FRACTION = 0.05  # drop a stock if more than 5% of its prices are missing
+INFO_CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "data", "stock_info.csv")
 CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                           "data", "prices_cache.csv")
 
@@ -52,6 +56,43 @@ def download_prices(tickers=None, period=HISTORY_PERIOD):
     if isinstance(prices, pd.Series):  # happens if only one ticker was requested
         prices = prices.to_frame(tickers[0])
     return prices
+
+
+def get_stock_info(tickers=None):
+    """Company name + sector for each ticker, taken from Yahoo Finance.
+
+    Returns (universe_dict, source_note) where universe_dict = {ticker: (company, sector)}.
+    For each ticker: Yahoo first, then the cached CSV, then the hand-written fallback table.
+    """
+    tickers = list(tickers or STOCK_UNIVERSE)
+    cached = {}
+    if os.path.exists(INFO_CACHE_PATH):
+        saved = pd.read_csv(INFO_CACHE_PATH, index_col=0)
+        cached = {t: (r["company"], r["sector"]) for t, r in saved.iterrows()}
+
+    universe, from_yahoo, from_backup = {}, 0, []
+    for ticker in tickers:
+        name = sector = None
+        try:
+            import yfinance as yf
+            info = yf.Ticker(ticker).info
+            name = info.get("longName") or info.get("shortName")
+            sector = info.get("sector")
+        except Exception:
+            pass  # network/library problem: handled by the backups below
+        if name and sector:
+            from_yahoo += 1
+        else:
+            name, sector = cached.get(ticker) or STOCK_UNIVERSE[ticker]
+            from_backup.append(ticker)
+        universe[ticker] = (name, sector)
+
+    pd.DataFrame.from_dict(universe, orient="index", columns=["company", "sector"]).rename_axis(
+        "ticker").to_csv(INFO_CACHE_PATH)
+    note = f"Company and sector labels from Yahoo Finance for {from_yahoo}/{len(tickers)} stocks"
+    if from_backup:
+        note += f"; cached/fallback table used for: {', '.join(from_backup)}"
+    return universe, note
 
 
 def clean_prices(prices):

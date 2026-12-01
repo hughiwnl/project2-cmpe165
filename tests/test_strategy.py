@@ -161,3 +161,33 @@ def test_clean_prices_drops_stock_with_too_much_missing_data():
     raw = pd.DataFrame({"GOOD": range(1, 11), "BAD": [None] * 6 + [5, 6, 7, 8]}, index=dates, dtype=float)
     clean, _ = clean_prices(raw)
     assert list(clean.columns) == ["GOOD"]
+
+
+# ---- sector information
+def test_stock_info_falls_back_when_yahoo_fails(monkeypatch, tmp_path):
+    import yfinance
+    import modules.data_loader as dl
+
+    def broken(_ticker):
+        raise ConnectionError("no internet")
+
+    monkeypatch.setattr(yfinance, "Ticker", broken)
+    monkeypatch.setattr(dl, "INFO_CACHE_PATH", str(tmp_path / "info.csv"))
+    universe, note = dl.get_stock_info(["AAPL", "KO"])
+    assert universe["AAPL"] == dl.STOCK_UNIVERSE["AAPL"]
+    assert universe["KO"][1] == "Consumer Defensive"
+    assert "fallback" in note
+
+
+def test_stock_info_uses_yahoo_labels_when_available(monkeypatch, tmp_path):
+    import yfinance
+    import modules.data_loader as dl
+
+    class FakeTicker:
+        def __init__(self, ticker):
+            self.info = {"longName": f"{ticker} Corp", "sector": "Test Sector"}
+
+    monkeypatch.setattr(yfinance, "Ticker", FakeTicker)
+    monkeypatch.setattr(dl, "INFO_CACHE_PATH", str(tmp_path / "info.csv"))
+    universe, _ = dl.get_stock_info(["AAPL"])
+    assert universe["AAPL"] == ("AAPL Corp", "Test Sector")

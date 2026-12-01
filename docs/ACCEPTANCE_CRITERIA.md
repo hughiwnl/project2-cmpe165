@@ -13,7 +13,7 @@
 
 ## Acceptance test results
 
-Last updated: 2026-11-30. "Automated" means `pytest` (73 tests, all passing on this date). "AppTest" means a headless run of the real `app.py` with Streamlit's `AppTest`. Items marked **Manual TODO** still need a person to look at the app in a browser.
+Last updated: 2026-11-30. "Automated" means `pytest` (75 tests, all passing on this date). "AppTest" means a headless run of the real `app.py` with Streamlit's `AppTest`. Items marked **Manual TODO** still need a person to look at the app in a browser.
 
 | ID | Evidence | Result |
 |---|---|---|

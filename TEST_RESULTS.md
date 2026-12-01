@@ -4,13 +4,13 @@
 - Command: `pytest -v` (from the project folder, using the `.venv` environment)
 - Date: 2026-11-30
 - Environment: Python 3.13.7, pandas 3.1.2, numpy 2.5.5, streamlit 1.67.0, yfinance 1.8.0, pytest 9.2.0
-- Result: **73 passed, 0 failed**
+- Result: **75 passed, 0 failed**
 
 | File | Tests | What it checks |
 |---|---|---|
 | `tests/test_validation.py` | 24 | Valid amounts accepted. Blank, text, zero, negative, nan/inf and huge amounts rejected with messages. Risk profile validation. |
 | `tests/test_calculations.py` | 19 | Historical return, volatility, normalization, portfolio return, final value, equal-weight comparison, 10% scenario, exact rounding. |
-| `tests/test_strategy.py` | 30 | All 3 profiles give 4 stocks in ≥3 sectors. Diversification overrides ranking. Weights total 100% and stay in 15–55%. Dollars equal the investment. Score formulas. Reproducibility. Data cleaning. |
+| `tests/test_strategy.py` | 32 | Sector labels come from Yahoo, with fallback when it fails. All 3 profiles give 4 stocks in ≥3 sectors. Diversification overrides ranking. Weights total 100% and stay in 15–55%. Dollars equal the investment. Score formulas. Reproducibility. Data cleaning. |
 
 Tests use hand-built data, so they do not need the internet.
 
@@ -23,7 +23,7 @@ Ran the real `app.py` with live data, entering each value and clicking **Generat
 | `abc` | 0 | Error: "The investment amount must be a number, for example 10000." |
 | `0` | 0 | Error: "The investment amount cannot be zero." |
 | `-5` | 0 | Error: "The investment amount cannot be negative." |
-| `10000` | 0 | Full result page (8 section headers), no errors |
+| `10000` | 0 | Full result page (9 section headers), no errors |
 
 ## Live-data run (2026-11-30)
 Data was downloaded from Yahoo Finance for 2025-12-01 to 2026-11-30 (251 rows × 14 stocks). The cleaning step found 0 duplicates, 0 gaps and 0 dropped stocks. Each profile returned 4 stocks. Because the data changes with the date, rerun the app to see your own numbers.

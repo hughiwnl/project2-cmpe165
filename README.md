@@ -56,10 +56,10 @@ See `TEST_RESULTS.md` for recorded results and `docs/ACCEPTANCE_CRITERIA.md` for
 | Source | Yahoo Finance through `yfinance` |
 | Period | The most recent 1 year of daily data (`period="1y"`). The exact dates are shown in the app. |
 | Prices | Adjusted closing prices (`auto_adjust=True`) |
-| Universe (14 stocks) | Technology: AAPL, MSFT, NVDA. Healthcare: JNJ, PFE, UNH. Financial: JPM, BAC, GS. Consumer: WMT, KO, MCD. Energy: XOM, CVX |
-| Sector data | A fixed table in `modules/data_loader.py` with GICS-style sectors entered by hand. This avoids slow, unreliable per-stock API lookups. |
+| Universe (14 stocks) | Technology: AAPL, MSFT, NVDA. Healthcare: JNJ, PFE, UNH. Financial Services: JPM, BAC, GS. Consumer: WMT, KO (Consumer Defensive), MCD (Consumer Cyclical). Energy: XOM, CVX. Sector names are the labels Yahoo reports, so Yahoo's Consumer group appears as two sectors. |
+| Sector data | The `sector` and company name Yahoo Finance reports for each ticker (`yfinance` `Ticker.info`), saved to `data/stock_info.csv`. If Yahoo returns nothing for a ticker, the cached value is used, then a fallback table in `modules/data_loader.py`. |
 
-**Cleaning steps:** (1) remove timezone info, then drop duplicate dates (keeping the last) and sort by date; (2) treat zero or negative prices as missing; (3) drop empty rows and any stock with more than 5% missing prices; (4) forward-fill remaining small gaps; (5) drop leading rows where any stock has no price yet, so all stocks start on the same date. A successful download is cached in `data/prices_cache.csv`. If Yahoo is unreachable later, the cache is used and the app says so.
+**Cleaning steps:** (1) remove timezone info, then drop duplicate dates (keeping the last) and sort by date; (2) treat zero or negative prices as missing; (3) drop empty rows and any stock with more than 5% missing prices; (4) forward-fill remaining small gaps; (5) drop leading rows where any stock has no price yet, so all stocks start on the same date. A successful download is cached in `data/prices_cache.csv` (prices) and `data/stock_info.csv` (sector labels). If Yahoo is unreachable later, the cache is used and the app says so.
 
 ## Formulas
 - **Historical return** = (Final Adjusted Close − Initial Adjusted Close) / Initial Adjusted Close
