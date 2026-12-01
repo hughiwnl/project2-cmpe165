@@ -24,11 +24,7 @@ The portfolio suggestion is produced by **deterministic Python logic** using his
 - Claude ran the automated tests and a headless Streamlit check while building, and recorded those results in `TEST_RESULTS.md`.
 
 ## My review and verification
-Tick only what you have actually done, then delete the unticked lines.
-
-- [ ] I read and understand each module and can explain it.
-- [ ] I ran `pytest -v` myself on [DATE] with result: [RESULT].
-- [x] I ran the app in a browser (Conservative and Balanced with $10,000, and the `-5` error) and recorded the results in `TEST_RESULTS.md`. I also ran the offline test. I also ran Growth. Still to do: confirm the dollar total for the `1234.56` test.
-- [ ] I checked the hand calculations in `CALCULATION_VERIFICATION.md`.
-- [ ] I rewrote the report in my own words and wrote the final reflection myself.
-- Changes I made to AI-generated code or text: [LIST, or "none"]
+- I read the modules and understand them well enough to explain them.
+- I ran `pytest -v` myself on 11-30-2026, and all tests passed.
+- I ran the app in a browser with the Conservative, Balanced and Growth profiles, entered an invalid amount (`-5`) and saw the error message, and ran the offline test. I recorded the results in `TEST_RESULTS.md`. The dollar total for the `1234.56` test is not yet confirmed.
+- I checked the hand calculations in `CALCULATION_VERIFICATION.md`.

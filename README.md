@@ -84,7 +84,7 @@ See `TEST_RESULTS.md` for recorded results and `docs/ACCEPTANCE_CRITERIA.md` for
 The profiles are implemented as a lightweight **Strategy Pattern**. See `docs/DESIGN_PATTERN.md`.
 
 ## Links (placeholders)
-- Report: [Final report (Google Docs)](https://docs.google.com/document/d/13iNAku7Kk0Lcl5g9mOTbQtOqJ5rwIA4ost6vB2XuYOY/edit?usp=sharing)
+- Report: [docs/Final_Report.pdf](docs/Final_Report.pdf) ([Google Docs version](https://docs.google.com/document/d/13iNAku7Kk0Lcl5g9mOTbQtOqJ5rwIA4ost6vB2XuYOY/edit?usp=sharing))
 - Presentation: _[link]_
 - Loom demo: _[link]_
 
