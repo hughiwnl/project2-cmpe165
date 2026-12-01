@@ -6,7 +6,7 @@ A Streamlit app that suggests a four-stock portfolio from a small stock universe
 
 **Team members:** Hugh Nguyen (individual project)
 
-**Quick links:** [Report](docs/Final_Report.pdf) | [Slides](docs/Presentation.pdf) | Loom video: _[add link]_ | [Test results](TEST_RESULTS.md) | [Calculation verification](CALCULATION_VERIFICATION.md) | [AI disclosure](AI_DISCLOSURE.md)
+**Quick links:** [Report](docs/Final_Report.pdf) | [Slides](docs/Presentation.pdf) | [Loom video](https://www.loom.com/share/6c3b0d8547fb4f4aa6e4a2154e66821d) | [Test results](TEST_RESULTS.md) | [Calculation verification](CALCULATION_VERIFICATION.md) | [AI disclosure](AI_DISCLOSURE.md)
 
 ## Features
 - Validates the investment amount (blank, non-numeric, zero and negative values give a friendly error).
@@ -88,7 +88,7 @@ The profiles are implemented as a lightweight **Strategy Pattern**. See `docs/DE
 ## Links
 - Report: [docs/Final_Report.pdf](docs/Final_Report.pdf) ([Google Docs version](https://docs.google.com/document/d/13iNAku7Kk0Lcl5g9mOTbQtOqJ5rwIA4ost6vB2XuYOY/edit?usp=sharing))
 - Presentation: [docs/Presentation.pdf](docs/Presentation.pdf)
-- Loom demo: _[link]_
+- Loom demo: [https://www.loom.com/share/6c3b0d8547fb4f4aa6e4a2154e66821d](https://www.loom.com/share/6c3b0d8547fb4f4aa6e4a2154e66821d)
 
 ## AI-use disclosure
 Generative AI was used as a development assistant. The running app makes no AI calls. See `AI_DISCLOSURE.md`.
