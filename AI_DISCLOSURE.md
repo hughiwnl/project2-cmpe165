@@ -14,9 +14,21 @@ The deployed application does **NOT** call a generative-AI API to select stocks,
 
 The portfolio suggestion is produced by **deterministic Python logic** using historical market data and predefined scoring and diversification rules. No machine learning is used.
 
-## Human review
-_[Placeholder: team members should state what they personally reviewed, ran, modified and verified, for example "I read every module and ran the test suite on [date]". Do not leave this section claiming anything that was not actually done.]_
+## Team and tools
+- **Team:** Hugh Nguyen (sole team member)
+- **Tool:** Claude (Anthropic), used through Claude Code
 
-| Team member | What they reviewed / changed / verified |
-|---|---|
-| _[Name]_ | _[fill in]_ |
+## What the AI did and what I did
+- I provided the assignment requirements and asked Claude to help build the project.
+- Claude drafted the code (`app.py`, `modules/`, `tests/`) and the documents (README, calculation verification, test results, acceptance criteria, risks, outlines, report draft).
+- Claude ran the automated tests and a headless Streamlit check while building, and recorded those results in `TEST_RESULTS.md`.
+
+## My review and verification
+Tick only what you have actually done, then delete the unticked lines.
+
+- [ ] I read and understand each module and can explain it.
+- [ ] I ran `pytest -v` myself on [DATE] with result: [RESULT].
+- [ ] I ran the app in a browser and completed the manual tests in `TEST_RESULTS.md`.
+- [ ] I checked the hand calculations in `CALCULATION_VERIFICATION.md`.
+- [ ] I rewrote the report in my own words and wrote the final reflection myself.
+- Changes I made to AI-generated code or text: [LIST, or "none"]

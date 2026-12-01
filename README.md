@@ -4,7 +4,7 @@ A Streamlit app that suggests a four-stock portfolio from a small stock universe
 
 > **Educational disclaimer:** This is a university project. It is **not financial advice**, it does not execute trades, and historical results do not guarantee future results. The app does **not** call any AI API. All suggestions come from deterministic Python rules.
 
-**Team members:** _[Name 1], [Name 2], [Name 3], [Name 4]_ (placeholder)
+**Team members:** Hugh Nguyen
 
 ## Features
 - Validates the investment amount (blank, non-numeric, zero and negative values give a friendly error).
