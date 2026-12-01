@@ -30,7 +30,7 @@ modules/
   calculations.py            rounding, portfolio return, comparison, 10% scenario
 tests/                       pytest tests
 data/                        prices_cache.csv (created after first download)
-docs/                        architecture, acceptance criteria, risks, outlines, checklists
+docs/                        architecture, acceptance criteria, design pattern, final report
 screenshots/                 add UI screenshots here
 CALCULATION_VERIFICATION.md  hand-calculated examples
 TEST_RESULTS.md              recorded test runs
@@ -84,7 +84,7 @@ See `TEST_RESULTS.md` for recorded results and `docs/ACCEPTANCE_CRITERIA.md` for
 The profiles are implemented as a lightweight **Strategy Pattern**. See `docs/DESIGN_PATTERN.md`.
 
 ## Links (placeholders)
-- Report: _[link]_
+- Report: [Final report (Google Docs)](https://docs.google.com/document/d/13iNAku7Kk0Lcl5g9mOTbQtOqJ5rwIA4ost6vB2XuYOY/edit?usp=sharing)
 - Presentation: _[link]_
 - Loom demo: _[link]_
 

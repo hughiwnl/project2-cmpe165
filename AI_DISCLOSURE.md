@@ -20,7 +20,7 @@ The portfolio suggestion is produced by **deterministic Python logic** using his
 
 ## What the AI did and what I did
 - I provided the assignment requirements and asked Claude to help build the project.
-- Claude drafted the code (`app.py`, `modules/`, `tests/`) and the documents (README, calculation verification, test results, acceptance criteria, risks, outlines, report draft).
+- Claude drafted the code (`app.py`, `modules/`, `tests/`) and the documents (README, calculation verification, test results, acceptance criteria, risks, outlines, report).
 - Claude ran the automated tests and a headless Streamlit check while building, and recorded those results in `TEST_RESULTS.md`.
 
 ## My review and verification

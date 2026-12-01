@@ -5,3 +5,11 @@ __pycache__/
 venv/
 .DS_Store
 .streamlit/secrets.toml
+
+# Working notes, not required by the assignment (kept locally only)
+docs/REPORT_DRAFT.md
+docs/REPORT_OUTLINE.md
+docs/SLIDES_PROMPT.md
+docs/PRESENTATION_OUTLINE.md
+docs/CHECKLISTS.md
+docs/PROJECT_RISKS.md
