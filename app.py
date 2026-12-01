@@ -18,7 +18,7 @@ DISCLAIMER = ("**Educational use only.** This tool is a university project. It i
               "future results.")
 
 
-@st.cache_data(show_spinner="Loading historical prices...")
+@st.cache_data(ttl=300, show_spinner="Loading historical prices...")  # refresh every 5 min
 def load_metrics():
     """Download + clean prices and compute metrics once; Streamlit remembers the result."""
     prices, cleaning_log, source = get_price_data()

@@ -28,7 +28,7 @@ Tick only what you have actually done, then delete the unticked lines.
 
 - [ ] I read and understand each module and can explain it.
 - [ ] I ran `pytest -v` myself on [DATE] with result: [RESULT].
-- [ ] I ran the app in a browser and completed the manual tests in `TEST_RESULTS.md`.
+- [x] I ran the app in a browser (Conservative and Balanced with $10,000, and the `-5` error) and recorded the results in `TEST_RESULTS.md`. I also ran the offline test. I also ran Growth. Still to do: confirm the dollar total for the `1234.56` test.
 - [ ] I checked the hand calculations in `CALCULATION_VERIFICATION.md`.
 - [ ] I rewrote the report in my own words and wrote the final reflection myself.
 - Changes I made to AI-generated code or text: [LIST, or "none"]

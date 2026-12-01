@@ -18,12 +18,12 @@ Last updated: 2026-11-30. "Automated" means `pytest` (75 tests, all passing on t
 | ID | Evidence | Result |
 |---|---|---|
 | AC1 | `test_validation.py::test_positive_amounts_are_accepted`. AppTest with `10000` produced a full result page with no errors. | PASS |
-| AC2 | `test_validation.py::test_bad_amounts_are_rejected_with_a_message`. AppTest with `""`, `abc`, `0` and `-5` showed an error message each, with 0 exceptions. | PASS |
-| AC3 | `test_strategy.py::test_every_profile_gives_four_stocks_in_three_sectors` (synthetic data). A live-data run printed 4 stocks per profile. **Manual TODO:** confirm in the browser. | PASS (automated). Browser check pending. |
+| AC2 | `test_validation.py::test_bad_amounts_are_rejected_with_a_message`. AppTest with `""`, `abc`, `0` and `-5` showed an error message each, with 0 exceptions. Browser: `-5` showed "The investment amount cannot be negative." (screenshot). | PASS |
+| AC3 | `test_strategy.py::test_every_profile_gives_four_stocks_in_three_sectors` (synthetic data). Browser: Conservative and Balanced each showed 4 stocks in 3 sectors (screenshots in `screenshots/`). Growth also ran in the browser: 4 stocks, 3 sectors (screenshots). | PASS (automated + browser) |
 | AC4 | `test_strategy.py::test_diversification_overrides_ranking` (forces a one-sector top 4). | PASS |
 | AC5 | `test_weights_total_100_percent_and_are_reasonable`, `test_dollars_equal_investment`, `test_dollar_allocations_add_up_exactly`. | PASS |
 | AC6 | `test_historical_return_matches_manual_example`, `test_portfolio_return_matches_manual_example`, `test_final_value`. | PASS |
-| AC7 | `test_equal_weight_comparison_values`, `test_equal_weights_are_25_percent_for_four_stocks`. **Manual TODO:** confirm the table in the browser. | PASS (automated). Browser check pending. |
-| AC8 | `test_decline_scenario_manual_example`. **Manual TODO:** confirm the labels in the browser. | PASS (automated). Browser check pending. |
+| AC7 | `test_equal_weight_comparison_values`, `test_equal_weights_are_25_percent_for_four_stocks`. Browser: the comparison table showed both returns and both final values (screenshots). | PASS (automated + browser) |
+| AC8 | `test_decline_scenario_manual_example`. Browser: $1,000.00 loss, $9,000.00 remaining, labelled hypothetical (screenshots). | PASS (automated + browser) |
 
 Re-run before submitting: `pytest -v`, then `streamlit run app.py` and walk through AC1 to AC8 yourself. Take screenshots into `screenshots/`.
