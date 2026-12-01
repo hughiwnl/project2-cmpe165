@@ -4,7 +4,9 @@ A Streamlit app that suggests a four-stock portfolio from a small stock universe
 
 > **Educational disclaimer:** This is a university project. It is **not financial advice**, it does not execute trades, and historical results do not guarantee future results. The app does **not** call any AI API. All suggestions come from deterministic Python rules.
 
-**Team members:** Hugh Nguyen
+**Team members:** Hugh Nguyen (individual project)
+
+**Quick links:** [Report](docs/Final_Report.pdf) | [Slides](docs/Presentation.pdf) | Loom video: _[add link]_ | [Test results](TEST_RESULTS.md) | [Calculation verification](CALCULATION_VERIFICATION.md) | [AI disclosure](AI_DISCLOSURE.md)
 
 ## Features
 - Validates the investment amount (blank, non-numeric, zero and negative values give a friendly error).
@@ -30,8 +32,8 @@ modules/
   calculations.py            rounding, portfolio return, comparison, 10% scenario
 tests/                       pytest tests
 data/                        prices_cache.csv (created after first download)
-docs/                        architecture, acceptance criteria, design pattern, final report
-screenshots/                 add UI screenshots here
+docs/                        Final_Report.pdf, Presentation.pdf, architecture, acceptance criteria, design pattern
+screenshots/                 UI screenshots (error handling, portfolios, comparison, offline test)
 CALCULATION_VERIFICATION.md  hand-calculated examples
 TEST_RESULTS.md              recorded test runs
 AI_DISCLOSURE.md
@@ -83,9 +85,9 @@ See `TEST_RESULTS.md` for recorded results and `docs/ACCEPTANCE_CRITERIA.md` for
 
 The profiles are implemented as a lightweight **Strategy Pattern**. See `docs/DESIGN_PATTERN.md`.
 
-## Links (placeholders)
+## Links
 - Report: [docs/Final_Report.pdf](docs/Final_Report.pdf) ([Google Docs version](https://docs.google.com/document/d/13iNAku7Kk0Lcl5g9mOTbQtOqJ5rwIA4ost6vB2XuYOY/edit?usp=sharing))
-- Presentation: _[link]_
+- Presentation: [docs/Presentation.pdf](docs/Presentation.pdf)
 - Loom demo: _[link]_
 
 ## AI-use disclosure
